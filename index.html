@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MEIWC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1d1d1f">
+<title>BS7671 Minor Works Certificate</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;background:linear-gradient(180deg,#f5f5f7,#e8e8ed);min-height:100vh;min-height:100dvh;color:#1d1d1f}
+input,select,textarea{font-family:inherit;font-size:16px;width:100%;padding:11px 14px;border:none;border-radius:12px;background:rgba(142,142,147,0.08);outline:none;color:#1d1d1f;box-sizing:border-box;transition:background .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{background:rgba(142,142,147,0.12)!important;box-shadow:0 0 0 3px rgba(0,122,255,0.15)!important}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%238e8e93' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:32px;cursor:pointer}
+textarea{resize:vertical;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.card{background:rgba(255,255,255,0.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-radius:16px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03);padding:20px;margin-bottom:16px;animation:fadeIn .4s ease}
+.hero{background:linear-gradient(135deg,#1d1d1f,#2c2c2e);border-radius:20px;padding:28px 24px 24px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(0,122,255,0.15),transparent 70%);border-radius:50%}
+.sec-hdr{margin:8px 0 16px;display:flex;align-items:center;gap:10px}
+.sec-num{background:linear-gradient(135deg,#007AFF,#5856D6);color:#fff;border-radius:10px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.sec-title{font-size:17px;font-weight:700;letter-spacing:-0.2px}
+.sec-sub{font-size:13px;color:#86868b;margin-left:38px;line-height:1.4;margin-top:-12px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.field{margin-bottom:14px;flex:1 1 100%}
+.field.half{flex:0 0 calc(50% - 6px);min-width:170px}
+.field.third{flex:0 0 calc(33.33% - 8px);min-width:140px}
+.field.quarter{flex:0 0 calc(25% - 9px);min-width:120px}
+.field label{display:block;font-size:13px;font-weight:500;color:#6e6e73;margin-bottom:6px;letter-spacing:-0.08px}
+.toggle-wrap{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;user-select:none;margin-right:16px;margin-bottom:8px;padding:6px 0}
+.toggle{width:44px;height:26px;border-radius:13px;background:rgba(142,142,147,0.16);position:relative;flex-shrink:0;transition:background .25s}
+.toggle.on{background:#34C759}
+.toggle::after{content:'';width:22px;height:22px;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.15),0 1px 1px rgba(0,0,0,0.06);position:absolute;top:2px;left:2px;transition:left .25s cubic-bezier(.4,0,.2,1)}
+.toggle.on::after{left:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;background:rgba(142,142,147,0.08);color:#1d1d1f;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;user-select:none;border:1px solid rgba(0,0,0,0.06)}
+.chip.on{background:#007AFF;color:#fff;border-color:#007AFF}
+.sub-label{font-size:14px;font-weight:600;color:#1d1d1f;margin-bottom:12px}
+.divider{border-top:1px solid rgba(0,0,0,0.06);padding-top:14px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn-primary{background:#007AFF;color:#fff;box-shadow:0 4px 14px rgba(0,122,255,0.3);width:100%;padding:16px;font-size:17px;border-radius:14px}
+.btn-primary:active{transform:scale(0.98)}
+.btn-back{background:rgba(0,0,0,0.06);color:#007AFF}
+.btn-share{background:#007AFF;color:#fff;box-shadow:0 2px 10px rgba(0,122,255,0.3);margin-left:auto}
+.btn-ghost{background:rgba(0,0,0,0.06);color:#1d1d1f}
+.photo-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.photo-thumb{width:90px;height:90px;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover}
+.photo-rm{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:12px;background:rgba(0,0,0,0.6);color:#fff;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.photo-add{width:90px;height:90px;border-radius:14px;border:2px dashed rgba(0,122,255,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:4px;background:rgba(0,122,255,0.04)}
+.photo-add span{font-size:10px;color:#007AFF;font-weight:600}
+.pos-rel{position:relative}
+.loc-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:none;background:rgba(0,122,255,0.08);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+/* Certificate styles */
+.cert{background:#fff;padding:28px 32px;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.65}
+.cert-title{font-size:16px;font-weight:900;letter-spacing:0.3px}
+.cert-sub{font-size:10px;margin-top:1px}
+.cert-note{font-size:9.5px;font-weight:700;margin-bottom:16px}
+.cert-box{border:1.5px solid #000}
+.cert-part{padding:10px 14px 8px;border-bottom:1.5px solid #000}
+.cert-part:last-child{border-bottom:none}
+.cert-part-title{font-weight:900;font-size:12px;margin-bottom:10px}
+.cert-line{margin-bottom:7px}
+.cert-val{font-family:'Courier New',monospace;font-weight:700;font-size:11px}
+.cert-dots{color:#999;letter-spacing:1.5px}
+.cert-chk{display:inline-block;width:13px;height:13px;border:1.5px solid #000;vertical-align:middle;margin:0 1px;text-align:center;line-height:11px;font-size:11px;font-weight:700}
+.cert-sm{font-size:9.5px;color:#555}
+/* Share sheet */
+.overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center}
+.overlay-bg{position:absolute;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px)}
+.sheet{position:relative;width:100%;max-width:500px;background:#f2f2f7;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));animation:slideUp .3s ease}
+.sheet-handle{width:36px;height:5px;border-radius:3px;background:rgba(0,0,0,0.15);margin:0 auto 16px}
+.sheet-actions{display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden}
+.sheet-action{display:flex;align-items:center;gap:14px;padding:14px 16px;border:none;background:#fff;cursor:pointer;width:100%;text-align:left;border-bottom:1px solid rgba(0,0,0,0.06);font-family:inherit}
+.sheet-action:last-child{border-bottom:none}
+.sheet-action .icon{font-size:24px;width:32px;text-align:center}
+.sheet-action .lbl{font-size:16px;font-weight:500;color:#1d1d1f}
+.sheet-action .sub{font-size:12px;color:#86868b}
+.hidden{display:none!important}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@media print{.no-print{display:none!important}body{background:#fff!important;padding:0!important}}
+@media(max-width:500px){.field.third,.field.quarter{flex:0 0 calc(50% - 6px);min-width:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ═══════════════════════════════════════════════
+   ZERO-DEPENDENCY BS7671 MINOR WORKS APP
+   Works 100% offline - no CDN, no React, no libs
+   ═══════════════════════════════════════════════ */
+
+// ===== STATE =====
+const S = {
+  view:'form',
+  clientDetails:'',dateCompleted:'',installationAddress:'',
+  descriptionOfWorks:'',departures:'',permittedExceptions:'',
+  riskAssessmentAttached:false,existingInstallationComments:'',
+  earthingTNS:false,earthingTNCS:false,earthingTT:false,
+  zdbImpedance:'',earthingConductorOk:false,
+  bondingWater:false,bondingGas:false,bondingOil:false,
+  bondingSteel:false,bondingOther:false,bondingOtherSpecify:'',
+  dbReference:'',dbLocation:'',circuitNo:'',circuitDescription:'',
+  referenceMethod:'',liveConductorSize:'',cpcSize:'',
+  ocpdBsEn:'',ocpdType:'',ocpdRating:'',
+  rcdBsEn:'',rcdType:'',rcdRating:'',rcdResidualCurrent:'',
+  afddBsEn:'',afddRating:'',spdBsEn:'',spdType:'',
+  r1r2:'',r2:'',ringLL:'',ringNN:'',ringCPC:'',
+  insulationTestVoltage:'N/A',insulationLL:'N/A',insulationLE:'N/A',
+  polarityOk:false,zsImpedance:'',
+  rcdTime:'',rcdTestButtonOk:false,
+  afddTestButtonOk:false,spdConfirmed:false,
+  certName:'',certOnBehalfOf:'Antac Support Services',
+  certAddress1:'',certAddress2:'',certAddress3:'',certAddress4:'',
+  certPosition:'',certDate:'',certNo:'MW-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*900000)+100000),
+  bsAmendedDate:'Amendment 3 2026',
+  photos:[] // [{id,src,name}]
+};
+
+// ===== HELPERS =====
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const h=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function opts(arr,val){return arr.map(a=>{
+  const v=typeof a==='object'?a.v:a, l=typeof a==='object'?a.l:a;
+  return `<option value="${h(v)}"${v===val?' selected':''}>${h(l)}</option>`;
+}).join('');}
+
+// ===== MINI PDF BUILDER =====
+function buildPDF(certData, photos) {
+  const PW=595.28, PH=841.89;
+  const chunks=[];
+  let bytePos=0;
+  const objOffsets={};
+  let objCount=0;
+
+  const enc=new TextEncoder();
+  function ws(s){const b=enc.encode(s);chunks.push(b);bytePos+=b.length;}
+  function wb(b){chunks.push(b);bytePos+=b.length;}
+  function startObj(n){objOffsets[n]=bytePos;ws(n+' 0 obj\n');}
+  function endObj(){ws('endobj\n');}
+
+  // Parse JPEG dimensions
+  function jpegDims(d){
+    for(let i=2;i<d.length-8;){
+      if(d[i]!==0xFF){i++;continue;}
+      const m=d[i+1];
+      if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)
+        return{h:(d[i+5]<<8)|d[i+6],w:(d[i+7]<<8)|d[i+8]};
+      i+=2+((d[i+2]<<8)|d[i+3]);
+    }
+    return{w:200,h:200};
+  }
+
+  function b64bytes(dataUrl){
+    const b64=dataUrl.split(',')[1]||dataUrl;
+    const bin=atob(b64);
+    const u=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    return u;
+  }
+
+  // Escape PDF string
+  const pe=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  const r=n=>n.toFixed(2);
+
+  // Generate certificate content stream
+  function certStream(){
+    const M=30, R=PW-M, UW=R-M;
+    let s='';
+    let cy=PH-28;
+    const t=(x,str,f,sz)=>{f=f||'F1';sz=sz||7;s+=`BT /${f} ${sz} Tf ${r(x)} ${r(cy)} Td (${pe(str)}) Tj ET\n`;};
+    const nl=(n)=>{cy-=(n||10);};
+    const box=(x,y,w,bh,lw)=>{s+=`${lw||1} w ${r(x)} ${r(y)} ${r(w)} ${r(-bh)} re S\n`;};
+    const hline=(x1,x2,yy,lw)=>{s+=`${lw||0.75} w ${r(x1)} ${r(yy)} m ${r(x2)} ${r(yy)} l S\n`;};
+    const chk=(x,v)=>{
+      box(x,cy+4.5,6,6,0.5);
+      if(v)s+=`0.75 w ${r(x+1)} ${r(cy+1.5)} m ${r(x+2.5)} ${r(cy+0.3)} l ${r(x+4.8)} ${r(cy+3.8)} l S\n`;
+    };
+    const val=(x,v,ex)=>{
+      if(v&&String(v).trim())t(x,String(v),'F3',7);
+      else s+=`[1.5 1.5] 0 d 0.3 w ${r(x)} ${r(cy-1)} m ${r(ex||x+80)} ${r(cy-1)} l S [] 0 d\n`;
+    };
+    const d=certData;
+
+    // TITLE
+    t(M,'MINOR ELECTRICAL INSTALLATION WORKS CERTIFICATE','F2',10);
+    t(R-120,'Certificate No.:','F1',7);val(R-55,d.certNo,R);
+    nl(10);
+    t(M,'(REQUIREMENTS FOR ELECTRICAL INSTALLATIONS - BS 7671)','F1',6.5);
+    nl(9);
+    t(M,'To be used only for minor electrical work which does not include the provision of a new circuit','F2',5.5);
+    nl(9);
+
+    const boxTop=cy+3;
+
+    // PART 1
+    t(M+2,'PART 1: Description of the minor works','F2',8);nl(11);
+    t(M+2,'1.  Details of the Client','F1',7);val(M+100,d.clientDetails,M+290);
+    t(R-150,'Date minor works completed','F1',6);val(R-42,d.dateCompleted,R-4);nl();
+    t(M+2,'2.  Installation location/address','F1',7);val(M+130,d.installationAddress,R-4);nl();
+    t(M+2,'3.  Description of the minor works','F1',7);val(M+135,d.descriptionOfWorks,R-4);nl();
+    t(M+2,'4.  Details of any departures from BS 7671:2018 as amended to','F1',6);
+    val(M+225,d.bsAmendedDate,M+280);t(M+283,'(date)','F1',6);nl(8);
+    t(M+12,'for the circuit altered or extended (Regulation 120.3, 133.1.3 and 133.5).','F1',6);nl(8);
+    t(M+12,'Details of permitted exceptions (Regulation 411.3.3).','F2',6);nl(8);
+    t(M+12,'Where applicable, a suitable risk assessment(s) must be attached to this Certificate.','F1',6);nl(8);
+    val(M+12,d.departures||d.permittedExceptions,R-130);
+    t(R-120,'Risk assessment attached','F1',6);chk(R-20,d.riskAssessmentAttached);nl(10);
+    t(M+2,'5.  Comments on (including any defects observed in) the existing installation (Regulation 644.1.2):','F2',6);nl(8);
+    val(M+12,d.existingInstallationComments,R-4);nl(8);
+
+    hline(M-2,R+2,cy,1);
+
+    // PART 2
+    nl(3);
+    t(M+2,'PART 2: Presence and adequacy of installation earthing and bonding arrangements','F2',7);
+    t(M+330,'(Regulation 132.16)','F1',6);nl(11);
+    t(M+2,'1.  System earthing arrangement:','F1',7);
+    t(M+130,'TN-S','F1',7);chk(M+150,d.earthingTNS);
+    t(M+170,'TN-C-S','F1',7);chk(M+200,d.earthingTNCS);
+    t(M+220,'TT','F1',7);chk(M+232,d.earthingTT);nl();
+    t(M+2,'2.  Earth fault loop impedance at distribution board (Zdb) supplying the final circuit','F1',6.5);
+    val(M+330,d.zdbImpedance,M+390);t(M+394,'ohms','F1',6);nl();
+    t(M+2,'3.  Presence of adequate main protective conductors:','F1',7);nl(8);
+    t(M+12,'Earthing conductor','F1',7);chk(M+85,d.earthingConductorOk);nl(10);
+    t(M+12,'Main protective bonding conductor(s) to:','F1',6.5);
+    t(M+185,'Water','F1',6.5);chk(M+205,d.bondingWater);
+    t(M+220,'Gas','F1',6.5);chk(M+234,d.bondingGas);
+    t(M+248,'Oil','F1',6.5);chk(M+260,d.bondingOil);nl(8);
+    t(M+12,'Structural steel','F1',6.5);chk(M+68,d.bondingSteel);
+    t(M+85,'Other (Specify)','F1',6.5);val(M+150,d.bondingOtherSpecify,M+250);chk(M+258,d.bondingOther);
+    nl(8);
+
+    hline(M-2,R+2,cy,1);
+
+    // PART 3
+    nl(3);
+    t(M+2,'PART 3: Circuit details','F2',8);nl(11);
+    t(M+2,'DB Reference No.:','F1',7);val(M+78,d.dbReference,M+155);
+    t(M+170,'DB Location and type:','F1',7);val(M+260,d.dbLocation,R-4);nl();
+    t(M+2,'Circuit No.:','F1',7);val(M+53,d.circuitNo,M+85);
+    t(M+95,'Circuit description:','F1',7);val(M+175,d.circuitDescription,M+295);
+    t(M+305,'Ref. method','F1',6);val(M+352,d.referenceMethod,R-4);nl();
+    t(M+2,'Number & size of conductors: Live','F1',7);val(M+140,d.liveConductorSize,M+178);
+    t(M+181,'mm2','F1',6);t(M+210,'cpc','F1',7);val(M+228,d.cpcSize,M+268);t(M+271,'mm2','F1',6);nl();
+    t(M+2,'Circuit overcurrent protective device: BS (EN)','F1',7);val(M+195,d.ocpdBsEn,M+290);
+    t(M+295,'Type','F1',7);val(M+315,d.ocpdType,M+360);t(M+365,'Rating','F1',7);val(M+395,d.ocpdRating,M+425);t(M+428,'A','F1',7);nl();
+    t(M+2,'RCD:  BS (EN)','F1',7);val(M+62,d.rcdBsEn,M+155);
+    t(M+160,'Type','F1',7);val(M+178,d.rcdType,M+210);t(M+215,'Rating','F1',7);val(M+245,d.rcdRating,M+275);t(M+278,'A','F1',7);
+    t(M+300,'Idn','F1',7);val(M+315,d.rcdResidualCurrent,M+350);t(M+353,'mA','F1',6);nl();
+    t(M+2,'AFDD:  BS (EN)','F1',7);val(M+68,d.afddBsEn,M+165);t(M+170,'Rating','F1',7);val(M+198,d.afddRating,M+233);t(M+236,'A','F1',7);nl();
+    t(M+2,'SPD:  BS (EN)','F1',7);val(M+62,d.spdBsEn,M+160);t(M+165,'Type','F1',7);val(M+183,d.spdType,M+250);
+    nl(8);
+
+    hline(M-2,R+2,cy,1);
+
+    // PART 4
+    nl(3);
+    t(M+2,'PART 4: Test results for the altered or extended circuit','F2',7);
+    t(M+230,'(where relevant and practicable)','F1',6);nl(11);
+    t(M+2,'Protective conductor continuity:  (R1+R2)','F1',7);val(M+185,d.r1r2,M+240);
+    t(M+245,'ohms   or   R2','F1',7);val(M+320,d.r2,M+380);t(M+385,'ohms','F1',6);nl();
+    t(M+2,'Continuity of ring final circuit conductors:  L/L','F1',7);val(M+200,d.ringLL,M+232);
+    t(M+237,'ohms   N/N','F1',6);val(M+278,d.ringNN,M+310);
+    t(M+315,'ohms   cpc/cpc','F1',6);val(M+375,d.ringCPC,M+410);t(M+415,'ohms','F1',6);nl();
+    t(M+2,'Insulation resistance:  Test voltage','F1',7);val(M+150,d.insulationTestVoltage,M+188);
+    t(M+193,'V   Live-Live','F1',6);val(M+250,d.insulationLL,M+290);
+    t(M+295,'Mohms   Live-Earth','F1',6);val(M+375,d.insulationLE,M+415);t(M+420,'Mohms','F1',6);nl();
+    t(M+2,'Polarity satisfactory:','F1',7);chk(M+88,d.polarityOk);
+    t(M+130,'Maximum measured earth fault loop impedance: Zs','F1',7);val(M+340,d.zsImpedance,M+390);t(M+395,'ohms','F1',6);nl();
+    t(M+2,'RCD disconnection time at rated residual operating current (Idn)','F1',6.5);val(M+260,d.rcdTime,M+300);
+    t(M+305,'ms','F1',6);t(M+335,'Satisfactory test button operation:','F1',6);chk(R-15,d.rcdTestButtonOk);nl();
+    t(M+2,'AFDD satisfactory test button operation:','F1',7);chk(M+165,d.afddTestButtonOk);
+    t(M+190,'NOTE: Not all AFDDs have a test button','F1',5.5);nl();
+    t(M+2,'SPD functionality confirmed:','F1',7);chk(M+115,d.spdConfirmed);
+    t(M+140,'NOTE: Not all SPDs have visible functionality indication','F1',5.5);
+    nl(8);
+
+    hline(M-2,R+2,cy,1);
+
+    // PART 5
+    nl(3);
+    t(M+2,'PART 5: Declaration','F2',8);nl(10);
+    t(M+2,'I certify that the work covered by this certificate does not impair the safety of the existing','F1',6);nl(8);
+    t(M+2,'installation and the work has been designed, constructed, inspected and tested in accordance with','F1',6);nl(8);
+    t(M+2,'BS 7671:2018 amended to','F1',6);val(M+90,d.bsAmendedDate,M+160);
+    t(M+165,'(date) and that to the best of my knowledge and belief, at the time','F1',6);nl(8);
+    t(M+2,'of my inspection, complied with BS 7671 except as detailed in Part 1 above.','F1',6);
+    nl(12);
+
+    // Left column
+    t(M+2,'Name:','F1',7);val(M+32,d.certName,M+215);nl();
+    t(M+2,'For and on behalf of:','F1',7);val(M+85,d.certOnBehalfOf,M+215);nl();
+    t(M+2,'Address:','F1',7);val(M+38,d.certAddress1,M+215);nl();
+    val(M+38,d.certAddress2,M+215);nl();
+    val(M+38,d.certAddress3,M+215);
+
+    // Right column - reposition
+    const ry=cy+40;
+    const rx=M+240;
+    cy=ry;
+    t(rx,'Signature: ____________________________','F1',7);nl();
+    t(rx,'Position:','F1',7);val(rx+38,d.certPosition,R-4);nl();
+    t(rx,'Date:','F1',7);val(rx+26,d.certDate,R-4);
+
+    nl(6);
+
+    // Outer border
+    const boxBottom=cy;
+    box(M-2,boxTop,UW+4,boxTop-boxBottom,1.2);
+
+    // Photo count note
+    if(photos&&photos.length>0){
+      cy-=12;
+      t(M,'ATTACHED PHOTOGRAPHS: '+photos.length,'F2',7);
+    }
+
+    return s;
+  }
+
+  // Count pages
+  const photoCount=photos?photos.length:0;
+  const totalPages=1+photoCount;
+
+  // Font objects: 3=Helvetica, 4=Helvetica-Bold, 5=Courier
+  // Page objects start at 6
+  const fontHelv=3, fontHelvB=4, fontCour=5;
+  const pageObjStart=6;
+
+  // Pre-allocate object numbers
+  // Each text page: page obj + stream obj = 2
+  // Each image page: page obj + stream obj + image obj = 3
+  let nextObj=pageObjStart;
+  const certPageObj=nextObj++;const certStreamObj=nextObj++;
+  const photoPages=[];
+  for(let i=0;i<photoCount;i++){
+    const pg=nextObj++;const st=nextObj++;const im=nextObj++;
+    photoPages.push({pg,st,im});
+  }
+  objCount=nextObj-1;
+
+  // Build page refs array
+  const allPageRefs=[];
+  allPageRefs.push(certPageObj);
+  photoPages.forEach(p=>allPageRefs.push(p.pg));
+
+  // === START WRITING PDF ===
+  ws('%PDF-1.4\n%\xC0\xC1\xC2\xC3\n');
+
+  // Obj 1: Catalog
+  startObj(1);ws('<< /Type /Catalog /Pages 2 0 R >>\n');endObj();
+
+  // Obj 2: Pages
+  startObj(2);
+  ws('<< /Type /Pages /Kids ['+allPageRefs.map(r=>r+' 0 R').join(' ')+'] /Count '+totalPages+' >>\n');
+  endObj();
+
+  // Obj 3: Helvetica
+  startObj(3);ws('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\n');endObj();
+  // Obj 4: Helvetica-Bold
+  startObj(4);ws('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\n');endObj();
+  // Obj 5: Courier
+  startObj(5);ws('<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>\n');endObj();
+
+  // === Certificate Page ===
+  const certContent=certStream();
+  const certBytes=enc.encode(certContent);
+
+  startObj(certStreamObj);
+  ws('<< /Length '+certBytes.length+' >>\nstream\n');
+  wb(certBytes);
+  ws('\nendstream\n');endObj();
+
+  startObj(certPageObj);
+  ws('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+r(PW)+' '+r(PH)+']');
+  ws(' /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >>');
+  ws(' /Contents '+certStreamObj+' 0 R >>\n');endObj();
+
+  // === Photo Pages ===
+  for(let i=0;i<photoCount;i++){
+    const photo=photos[i];
+    const jpegBytes=b64bytes(photo.src);
+    const dims=jpegDims(jpegBytes);
+    const pp=photoPages[i];
+
+    // Fit image to page with margins
+    const margin=40;
+    const maxW=PW-margin*2;
+    const maxH=PH-margin*2-30;
+    const scale=Math.min(maxW/dims.w,maxH/dims.h);
+    const iw=dims.w*scale;
+    const ih=dims.h*scale;
+    const ix=margin+(maxW-iw)/2;
+    const iy=margin+(maxH-ih)/2;
+
+    // Caption stream
+    const capText=`Photo ${i+1} of ${photoCount}${photo.name?' - '+photo.name:''}`;
+    const capStream=`BT /F2 9 Tf ${margin} ${r(PH-margin-10)} Td (${pe(capText)}) Tj ET\n`
+      +`q ${r(iw)} 0 0 ${r(ih)} ${r(ix)} ${r(iy)} cm /Im0 Do Q\n`;
+    const capBytes=enc.encode(capStream);
+
+    // Image XObject
+    startObj(pp.im);
+    ws('<< /Type /XObject /Subtype /Image /Width '+dims.w+' /Height '+dims.h);
+    ws(' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode');
+    ws(' /Length '+jpegBytes.length+' >>\nstream\n');
+    wb(jpegBytes);
+    ws('\nendstream\n');endObj();
+
+    // Content stream
+    startObj(pp.st);
+    ws('<< /Length '+capBytes.length+' >>\nstream\n');
+    wb(capBytes);
+    ws('\nendstream\n');endObj();
+
+    // Page
+    startObj(pp.pg);
+    ws('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+r(PW)+' '+r(PH)+']');
+    ws(' /Resources << /Font << /F2 4 0 R >> /XObject << /Im0 '+pp.im+' 0 R >> >>');
+    ws(' /Contents '+pp.st+' 0 R >>\n');endObj();
+  }
+
+  // === XREF ===
+  const xrefPos=bytePos;
+  ws('xref\n0 '+(objCount+1)+'\n');
+  ws('0000000000 65535 f \n');
+  for(let i=1;i<=objCount;i++){
+    const off=objOffsets[i]||0;
+    ws(String(off).padStart(10,'0')+' 00000 n \n');
+  }
+
+  ws('trailer\n<< /Size '+(objCount+1)+' /Root 1 0 R >>\n');
+  ws('startxref\n'+xrefPos+'\n%%EOF\n');
+
+  // Concatenate
+  const totalLen=chunks.reduce((s,c)=>s+c.length,0);
+  const result=new Uint8Array(totalLen);
+  let off=0;
+  for(const c of chunks){result.set(c,off);off+=c.length;}
+  return result;
+}
+
+// ===== RENDER FUNCTIONS =====
+function renderForm(){
+  const d=S;
+  return `<div class="wrap">
+  <div class="hero">
+    <div style="font-size:12px;font-weight:600;color:#007AFF;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;position:relative;z-index:1">BS 7671:2018+A2:2022</div>
+    <div style="font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.5px;line-height:1.2;position:relative;z-index:1">Minor Electrical Installation Works Certificate</div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.5);margin-top:6px;position:relative;z-index:1">Complete all sections to generate your certificate</div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="sec-hdr"><span class="sec-num">1</span><span class="sec-title">Description of Minor Works</span></div>
+  <div class="sec-sub">Client and installation details</div>
+  <div class="card">
+    <div class="row">
+      <div class="field half"><label>Details of the Client</label><input data-f="clientDetails" value="${h(d.clientDetails)}" placeholder="Client name"></div>
+      <div class="field half"><label>Date completed</label><input type="date" data-f="dateCompleted" value="${h(d.dateCompleted)}"></div>
+    </div>
+    <div class="field"><label>Installation address</label>
+      <div class="pos-rel"><input data-f="installationAddress" value="${h(d.installationAddress)}" placeholder="Full address" style="padding-right:48px">
+        <button class="loc-btn" id="locBtn" title="Use my location">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="field"><label>Description of the minor works</label><textarea data-f="descriptionOfWorks" rows="3" placeholder="e.g. Addition of 1 No. socket outlet to existing ring final circuit...">${h(d.descriptionOfWorks)}</textarea></div>
+    <div class="row">
+      <div class="field half"><label>Departures / Permitted exceptions</label><input data-f="departures" value="${h(d.departures)}" placeholder="None"></div>
+      <div class="field half"><label>Amended to</label><input data-f="bsAmendedDate" value="${h(d.bsAmendedDate)}" placeholder="e.g. Amendment 3 2026"></div>
+    </div>
+    <div class="toggle-wrap" data-t="riskAssessmentAttached"><div class="toggle${d.riskAssessmentAttached?' on':''}"></div>Risk assessment attached</div>
+    <div class="field"><label>Comments on existing installation (Reg 644.1.2)</label><textarea data-f="existingInstallationComments" rows="2" placeholder="Any defects observed...">${h(d.existingInstallationComments)}</textarea></div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="sec-hdr"><span class="sec-num">2</span><span class="sec-title">Earthing &amp; Bonding</span></div>
+  <div class="sec-sub">Installation earthing and bonding arrangements (Reg 132.16)</div>
+  <div class="card">
+    <div class="field"><label>System earthing arrangement</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
+        <div class="chip${d.earthingTNS?' on':''}" data-t="earthingTNS">${d.earthingTNS?'✓ ':''}TN-S</div>
+        <div class="chip${d.earthingTNCS?' on':''}" data-t="earthingTNCS">${d.earthingTNCS?'✓ ':''}TN-C-S</div>
+        <div class="chip${d.earthingTT?' on':''}" data-t="earthingTT">${d.earthingTT?'✓ ':''}TT</div>
+      </div>
+    </div>
+    <div class="field half"><label>Earth fault loop impedance at DB (Zdb) ohms</label><input data-f="zdbImpedance" value="${h(d.zdbImpedance)}" placeholder="e.g. 0.35"></div>
+    <div class="divider">
+      <div class="field"><label>Main protective conductors</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
+          <div class="chip${d.earthingConductorOk?' on':''}" data-t="earthingConductorOk">${d.earthingConductorOk?'✓ ':''}Earthing conductor</div>
+        </div>
+      </div>
+      <div class="field"><label>Bonding conductor(s) to</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
+          <div class="chip${d.bondingWater?' on':''}" data-t="bondingWater">${d.bondingWater?'✓ ':''}Water</div>
+          <div class="chip${d.bondingGas?' on':''}" data-t="bondingGas">${d.bondingGas?'✓ ':''}Gas</div>
+          <div class="chip${d.bondingOil?' on':''}" data-t="bondingOil">${d.bondingOil?'✓ ':''}Oil</div>
+          <div class="chip${d.bondingSteel?' on':''}" data-t="bondingSteel">${d.bondingSteel?'✓ ':''}Structural steel</div>
+          <div class="chip${d.bondingOther?' on':''}" data-t="bondingOther">${d.bondingOther?'✓ ':''}Other</div>
+        </div>
+        <div id="bondOtherWrap" class="${d.bondingOther?'':'hidden'}" style="margin-top:10px"><input data-f="bondingOtherSpecify" value="${h(d.bondingOtherSpecify)}" placeholder="Specify..." style="max-width:280px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="sec-hdr"><span class="sec-num">3</span><span class="sec-title">Circuit Details</span></div>
+  <div class="sec-sub">Distribution board and circuit information</div>
+  <div class="card">
+    <div class="row">
+      <div class="field half"><label>DB Reference No.</label><input data-f="dbReference" value="${h(d.dbReference)}" placeholder="e.g. DB1"></div>
+      <div class="field half"><label>DB Location and type</label><input data-f="dbLocation" value="${h(d.dbLocation)}" placeholder="e.g. Under stairs, split-load CU"></div>
+    </div>
+    <div class="row">
+      <div class="field third"><label>Circuit No.</label><input data-f="circuitNo" value="${h(d.circuitNo)}" placeholder="e.g. C3"></div>
+      <div class="field third"><label>Circuit description</label><input data-f="circuitDescription" value="${h(d.circuitDescription)}" placeholder="e.g. Kitchen ring"></div>
+      <div class="field third"><label>Reference method</label><select data-f="referenceMethod"><option value="">Select...</option>${opts([{v:'A',l:'A \u2013 Conduit in insulating wall'},{v:'B',l:'B \u2013 Conduit on wall'},{v:'C',l:'C \u2013 Clipped direct'},{v:'D',l:'D \u2013 Trunking'},{v:'E',l:'E \u2013 Free air / tray'},{v:'F',l:'F \u2013 Buried in ground'},{v:'100',l:'Method 100'},{v:'101',l:'Method 101'},{v:'102',l:'Method 102'},{v:'103',l:'Method 103'}],d.referenceMethod)}</select></div>
+    </div>
+    <div class="row">
+      <div class="field half"><label>Live conductor (mm\u00B2)</label><select data-f="liveConductorSize"><option value="">Select...</option>${opts(['1.0','1.5','2.5','4.0','6.0','10.0','16.0','25.0'],d.liveConductorSize)}</select></div>
+      <div class="field half"><label>CPC (mm\u00B2)</label><select data-f="cpcSize"><option value="">Select...</option>${opts(['1.0','1.5','2.5','4.0','6.0','10.0','16.0'],d.cpcSize)}</select></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:-8px">
+    <div class="sub-label">Overcurrent Protective Device</div>
+    <div class="row">
+      <div class="field third"><label>BS (EN)</label><select data-f="ocpdBsEn"><option value="">Select...</option>${opts(['BS EN 60898-1','BS EN 60898-2','BS EN 61009-1','BS 3036','BS 88-2','BS 88-3','BS 1361','BS EN 60269'],d.ocpdBsEn)}</select></div>
+      <div class="field third"><label>Type</label><select data-f="ocpdType"><option value="">Select...</option>${opts(['B','C','D','BS 3036','BS 88','BS 1361'],d.ocpdType)}</select></div>
+      <div class="field third"><label>Rating (A)</label><select data-f="ocpdRating"><option value="">Select...</option>${opts(['6','10','16','20','25','32','40','50','63'],d.ocpdRating)}</select></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:-8px">
+    <div class="sub-label">RCD</div>
+    <div class="row">
+      <div class="field quarter"><label>BS (EN)</label><select data-f="rcdBsEn"><option value="">Select...</option>${opts(['BS EN 61008-1','BS EN 61009-1','BS EN 62423','BS EN 60947-2','N/A'],d.rcdBsEn)}</select></div>
+      <div class="field quarter"><label>Type</label><select data-f="rcdType"><option value="">Select...</option>${opts(['AC','A','B','F'],d.rcdType)}</select></div>
+      <div class="field quarter"><label>Rating (A)</label><select data-f="rcdRating"><option value="">Select...</option>${opts(['16','25','32','40','50','63','80','100','N/A'],d.rcdRating)}</select></div>
+      <div class="field quarter"><label>I\u0394n (mA)</label><select data-f="rcdResidualCurrent"><option value="">Select...</option>${opts(['10','30','100','300'],d.rcdResidualCurrent)}</select></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:-8px">
+    <div class="row">
+      <div style="flex:1"><div class="sub-label">AFDD</div><div class="row">
+        <div class="field half"><label>BS (EN)</label><select data-f="afddBsEn"><option value="">Select...</option>${opts(['BS EN 62606','N/A'],d.afddBsEn)}</select></div>
+        <div class="field half"><label>Rating (A)</label><select data-f="afddRating"><option value="">Select...</option>${opts(['6','10','16','20','25','32','40','N/A'],d.afddRating)}</select></div>
+      </div></div>
+      <div style="width:1px;background:rgba(0,0,0,0.06);margin:0 8px"></div>
+      <div style="flex:1"><div class="sub-label">SPD</div><div class="row">
+        <div class="field half"><label>BS (EN)</label><select data-f="spdBsEn"><option value="">Select...</option>${opts(['BS EN 61643-11','BS EN 61643-21','BS EN 61643-31','N/A'],d.spdBsEn)}</select></div>
+        <div class="field half"><label>Type</label><select data-f="spdType"><option value="">Select...</option>${opts(['Type 1','Type 2','Type 3','Type 1+2','Type 2+3'],d.spdType)}</select></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="sec-hdr"><span class="sec-num">4</span><span class="sec-title">Test Results</span></div>
+  <div class="sec-sub">For the altered or extended circuit</div>
+  <div class="card">
+    <div class="row">
+      <div class="field half"><label>Continuity (R\u2081+R\u2082) \u03A9</label><input data-f="r1r2" value="${h(d.r1r2)}" placeholder="e.g. 0.28"></div>
+      <div class="field half"><label>or R\u2082 \u03A9</label><input data-f="r2" value="${h(d.r2)}" placeholder="e.g. 0.15"></div>
+    </div>
+    <div class="row">
+      <div class="field third"><label>Ring L/L \u03A9</label><input data-f="ringLL" value="${h(d.ringLL)}" placeholder="e.g. 0.05"></div>
+      <div class="field third"><label>N/N \u03A9</label><input data-f="ringNN" value="${h(d.ringNN)}" placeholder="e.g. 0.05"></div>
+      <div class="field third"><label>cpc/cpc \u03A9</label><input data-f="ringCPC" value="${h(d.ringCPC)}" placeholder="e.g. 0.08"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="row">
+      <div class="field third"><label>Insulation test voltage</label><select data-f="insulationTestVoltage" data-insulation="voltage"><option value="N/A"${d.insulationTestVoltage==='N/A'?' selected':''}>N/A</option>${opts(['250','500','1000'],d.insulationTestVoltage)}</select></div>
+      <div class="field third"><label>Live\u2013Live (M\u03A9)</label><input data-f="insulationLL" value="${h(d.insulationLL)}" placeholder="${d.insulationTestVoltage==='N/A'?'N/A':'e.g. >200'}" style="${d.insulationTestVoltage==='N/A'?'opacity:0.4;pointer-events:none':''}" ${d.insulationTestVoltage==='N/A'?'readonly':''}></div>
+      <div class="field third"><label>Live\u2013Earth (M\u03A9)</label><input data-f="insulationLE" value="${h(d.insulationLE)}" placeholder="${d.insulationTestVoltage==='N/A'?'N/A':'e.g. >200'}" style="${d.insulationTestVoltage==='N/A'?'opacity:0.4;pointer-events:none':''}" ${d.insulationTestVoltage==='N/A'?'readonly':''}></div>
+    </div>
+    <div class="divider"></div>
+    <div class="row">
+      <div class="field half"><div class="toggle-wrap" data-t="polarityOk"><div class="toggle${d.polarityOk?' on':''}"></div>Polarity satisfactory</div></div>
+      <div class="field half"><label>Zs max impedance (\u03A9)</label><input data-f="zsImpedance" value="${h(d.zsImpedance)}" placeholder="e.g. 0.62"></div>
+    </div>
+    <div class="row">
+      <div class="field half"><label>RCD time at I\u0394n (ms)</label><input data-f="rcdTime" value="${h(d.rcdTime)}" placeholder="e.g. 18"></div>
+      <div class="field half"><div class="toggle-wrap" data-t="rcdTestButtonOk"><div class="toggle${d.rcdTestButtonOk?' on':''}"></div>RCD test button OK</div></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <div class="toggle-wrap" data-t="afddTestButtonOk"><div class="toggle${d.afddTestButtonOk?' on':''}"></div>AFDD test button OK</div>
+      <div class="toggle-wrap" data-t="spdConfirmed"><div class="toggle${d.spdConfirmed?' on':''}"></div>SPD confirmed</div>
+    </div>
+  </div>
+
+  <!-- PART 5 -->
+  <div class="sec-hdr"><span class="sec-num">5</span><span class="sec-title">Declaration</span></div>
+  <div class="sec-sub">Signatory and contractor details</div>
+  <div class="card">
+    <div class="row">
+      <div class="field half"><label>Name</label><input data-f="certName" value="${h(d.certName)}" placeholder="Signatory name"></div>
+      <div class="field half"><label>For and on behalf of</label><input data-f="certOnBehalfOf" value="${h(d.certOnBehalfOf)}" placeholder="Company name"></div>
+    </div>
+    <div class="field"><label>Address</label><input data-f="certAddress1" value="${h(d.certAddress1)}" placeholder="Street address"></div>
+    <div class="row">
+      <div class="field half"><label>City / Town</label><input data-f="certAddress2" value="${h(d.certAddress2)}" placeholder="City"></div>
+      <div class="field half"><label>Postcode</label><input data-f="certAddress3" value="${h(d.certAddress3)}" placeholder="Postcode"></div>
+    </div>
+    <div class="row">
+      <div class="field third"><label>Position</label><input data-f="certPosition" value="${h(d.certPosition)}" placeholder="e.g. Qualified Supervisor"></div>
+      <div class="field third"><label>Date</label><input type="date" data-f="certDate" value="${h(d.certDate)}"></div>
+      <div class="field third"><label>Certificate No.</label><input data-f="certNo" value="${h(d.certNo)}" placeholder="e.g. MW-2026-001"></div>
+    </div>
+  </div>
+
+  <!-- PHOTOS -->
+  <div class="sec-hdr"><span class="sec-num" style="font-size:18px">📷</span><span class="sec-title">Photo Evidence</span></div>
+  <div class="sec-sub">Attach photos of the installation work</div>
+  <div class="card">
+    <input type="file" id="photoInput" accept="image/*" multiple capture="environment" style="display:none">
+    <div class="photo-grid" id="photoGrid">
+      ${d.photos.map(p=>`<div class="photo-thumb"><img src="${p.src}"><button class="photo-rm" data-rmphoto="${p.id}">\u00D7</button></div>`).join('')}
+      <div class="photo-add" id="photoAddTile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <span>Add Photo</span>
+      </div>
+    </div>
+    <button class="btn" id="photoCamBtn" style="flex:1;width:100%;padding:10px;border-radius:10px;background:rgba(0,122,255,0.08);color:#007AFF;font-size:14px;font-weight:600;border:none;cursor:pointer">\uD83D\uDCF7 Camera / Gallery</button>
+    ${d.photos.length?`<div style="margin-top:8px;font-size:13px;color:#86868b">${d.photos.length} photo${d.photos.length!==1?'s':''} attached \u2014 will be included in PDF</div>`:''}
+  </div>
+
+  <button class="btn btn-primary" id="generateBtn">Generate Certificate</button>
+</div>`;
+}
+
+function certDots(v,w){
+  if(v&&String(v).trim())return `<span class="cert-val">${h(String(v))}</span>`;
+  return `<span class="cert-dots">${'\u00B7'.repeat(w||30)}</span>`;
+}
+function certChk(v){return `<span class="cert-chk">${v?'\u2713':''}</span>`;}
+
+function renderCert(){
+  const d=S;
+  return `<div style="max-width:820px;margin:0 auto;padding:16px">
+  <div class="no-print" style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-back" id="backBtn">\u2190 Edit</button>
+    <button class="btn btn-ghost" id="printBtn">\uD83D\uDDA8 Print</button>
+    <button class="btn btn-share" id="shareBtn">\uD83D\uDCE4 Share / Download</button>
+  </div>
+  <div class="cert" id="certBody">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2px">
+      <div><div class="cert-title">MINOR ELECTRICAL INSTALLATION WORKS CERTIFICATE</div><div class="cert-sub">(REQUIREMENTS FOR ELECTRICAL INSTALLATIONS - BS 7671)</div></div>
+      <div style="font-size:11px;white-space:nowrap">Certificate No.: ${certDots(d.certNo,20)}</div>
+    </div>
+    <div class="cert-note">To be used only for minor electrical work which does not include the provision of a new circuit</div>
+    <div class="cert-box">
+      <div class="cert-part">
+        <div class="cert-part-title">PART 1: Description of the minor works</div>
+        <div class="cert-line">1.&nbsp;&nbsp;Details of the Client ${certDots(d.clientDetails,50)}<span style="float:right">Date minor works completed ${certDots(d.dateCompleted,25)}</span></div>
+        <div class="cert-line">2.&nbsp;&nbsp;Installation location/address ${certDots(d.installationAddress,80)}</div>
+        <div class="cert-line">3.&nbsp;&nbsp;Description of the minor works ${certDots(d.descriptionOfWorks,75)}</div>
+        <div class="cert-line" style="margin-bottom:5px">4.&nbsp;&nbsp;Details of any departures from BS 7671:2018 as amended to ${certDots(d.bsAmendedDate,8)} (date) for the circuit altered or extended (Regulation 120.3, 133.1.3 and 133.5).</div>
+        <div class="cert-line" style="padding-left:18px;margin-bottom:5px"><strong>Details of permitted exceptions (Regulation 411.3.3)</strong>. Where applicable, a suitable risk assessment(s) must be attached to this Certificate.</div>
+        <div class="cert-line" style="padding-left:18px">${certDots(d.departures||d.permittedExceptions,85)}<span style="float:right">Risk assessment attached ${certChk(d.riskAssessmentAttached)}</span></div>
+        <div class="cert-line" style="margin-bottom:5px">5.&nbsp;&nbsp;<strong>Comments on (including any defects observed in) the existing installation (Regulation 644.1.2):</strong></div>
+        <div style="padding-left:18px">${certDots(d.existingInstallationComments,95)}</div>
+      </div>
+      <div class="cert-part">
+        <div class="cert-part-title">PART 2: Presence and adequacy of installation earthing and bonding arrangements <span style="font-weight:400">(Regulation 132.16)</span></div>
+        <div class="cert-line">1.&nbsp;&nbsp;System earthing arrangement:&nbsp;&nbsp;TN-S ${certChk(d.earthingTNS)}&nbsp;&nbsp;&nbsp;TN-C-S ${certChk(d.earthingTNCS)}&nbsp;&nbsp;&nbsp;TT ${certChk(d.earthingTT)}</div>
+        <div class="cert-line">2.&nbsp;&nbsp;Earth fault loop impedance at distribution board (Z<sub>db</sub>) supplying the final circuit ${certDots(d.zdbImpedance,30)} \u03A9</div>
+        <div class="cert-line" style="margin-bottom:5px">3.&nbsp;&nbsp;Presence of adequate main protective conductors:</div>
+        <div class="cert-line" style="padding-left:18px">Earthing conductor ${certChk(d.earthingConductorOk)}</div>
+        <div style="padding-left:18px">Main protective bonding conductor(s) to: Water ${certChk(d.bondingWater)}&nbsp;&nbsp;&nbsp;Gas ${certChk(d.bondingGas)}&nbsp;&nbsp;&nbsp;Oil ${certChk(d.bondingOil)}&nbsp;&nbsp;&nbsp;Structural steel ${certChk(d.bondingSteel)}&nbsp;&nbsp;&nbsp;Other (Specify)${certDots(d.bondingOtherSpecify,20)} ${certChk(d.bondingOther)}</div>
+      </div>
+      <div class="cert-part">
+        <div class="cert-part-title">PART 3: Circuit details</div>
+        <div class="cert-line">DB Reference No.: ${certDots(d.dbReference,25)}&nbsp;&nbsp;&nbsp;DB Location and type: ${certDots(d.dbLocation,35)}</div>
+        <div class="cert-line">Circuit No.: ${certDots(d.circuitNo,10)} Circuit description: ${certDots(d.circuitDescription,25)} Installation reference method ${certDots(d.referenceMethod,15)}</div>
+        <div class="cert-line">Number &amp; size of conductors: Live ${certDots(d.liveConductorSize,12)} mm\u00B2&nbsp;&nbsp;&nbsp;cpc ${certDots(d.cpcSize,12)} mm\u00B2</div>
+        <div class="cert-line">Circuit overcurrent protective device: BS (EN) ${certDots(d.ocpdBsEn,12)} Type ${certDots(d.ocpdType,8)} Rating ${certDots(d.ocpdRating,6)} A</div>
+        <div class="cert-line">RCD:&nbsp;&nbsp;&nbsp;BS (EN) ${certDots(d.rcdBsEn,12)} Type ${certDots(d.rcdType,8)} Rating ${certDots(d.rcdRating,6)} A&nbsp;&nbsp;&nbsp;Rated residual operating current (I<sub>\u0394n</sub>) ${certDots(d.rcdResidualCurrent,6)} mA</div>
+        <div class="cert-line">AFDD:&nbsp;&nbsp;BS (EN) ${certDots(d.afddBsEn,12)} Rating ${certDots(d.afddRating,6)} A</div>
+        <div>SPD:&nbsp;&nbsp;&nbsp;BS (EN) ${certDots(d.spdBsEn,12)} Type ${certDots(d.spdType,8)}</div>
+      </div>
+      <div class="cert-part">
+        <div class="cert-part-title">PART 4: Test results for the altered or extended circuit <span style="font-weight:400">(where relevant and practicable)</span></div>
+        <div class="cert-line">Protective conductor continuity:&nbsp;&nbsp;&nbsp;(R<sub>1</sub>+ R<sub>2</sub>) ${certDots(d.r1r2,15)} \u03A9&nbsp;&nbsp;or&nbsp;&nbsp;R<sub>2</sub> ${certDots(d.r2,15)} \u03A9</div>
+        <div class="cert-line">Continuity of ring final circuit conductors:&nbsp;&nbsp;&nbsp;L/L ${certDots(d.ringLL,8)} \u03A9&nbsp;&nbsp;&nbsp;N/N ${certDots(d.ringNN,8)} \u03A9&nbsp;&nbsp;&nbsp;cpc/cpc ${certDots(d.ringCPC,8)} \u03A9</div>
+        <div class="cert-line">Insulation resistance:&nbsp;&nbsp;&nbsp;Test voltage ${certDots(d.insulationTestVoltage,6)} V&nbsp;&nbsp;&nbsp;Live - Live ${certDots(d.insulationLL,6)} M\u03A9&nbsp;&nbsp;&nbsp;Live - Earth ${certDots(d.insulationLE,6)} M\u03A9</div>
+        <div class="cert-line">Polarity satisfactory: ${certChk(d.polarityOk)}<span style="margin-left:40px">Maximum measured earth fault loop impedance:&nbsp;&nbsp;Z<sub>S</sub> ${certDots(d.zsImpedance,12)} \u03A9</span></div>
+        <div class="cert-line">RCD disconnection time at rated residual operating current (I<sub>\u0394n</sub>) ${certDots(d.rcdTime,10)} ms<span style="margin-left:20px">Satisfactory test button operation: ${certChk(d.rcdTestButtonOk)}</span></div>
+        <div class="cert-line">AFDD satisfactory test button operation: ${certChk(d.afddTestButtonOk)}&nbsp;&nbsp;&nbsp;<span class="cert-sm">NOTE: Not all AFDDs have a test button</span></div>
+        <div>SPD functionality confirmed: ${certChk(d.spdConfirmed)}&nbsp;&nbsp;&nbsp;<span class="cert-sm">NOTE: Not all SPDs have visible functionality indication</span></div>
+      </div>
+      <div class="cert-part" style="border-bottom:none">
+        <div class="cert-part-title">PART 5: Declaration</div>
+        <div style="margin-bottom:14px;font-size:10.5px;line-height:1.6">I certify that the work covered by this certificate does not impair the safety of the existing installation and the work has been designed, constructed, inspected and tested in accordance with BS 7671:2018 amended to ${certDots(d.bsAmendedDate,10)} (date) and that to the best of my knowledge and belief, at the time of my inspection, complied with BS 7671 except as detailed in Part 1 above.</div>
+        <div style="display:flex">
+          <div style="flex:0 0 55%;padding-right:20px">
+            <div class="cert-line">Name: ${certDots(d.certName,40)}</div>
+            <div class="cert-line">For and on behalf of: ${certDots(d.certOnBehalfOf,30)}</div>
+            <div class="cert-line">Address: ${certDots(d.certAddress1,38)}</div>
+            <div class="cert-line">${certDots(d.certAddress2,48)}</div>
+            <div class="cert-line">${certDots(d.certAddress3,48)}</div>
+            <div class="cert-line">${certDots(d.certAddress4,48)}</div>
+          </div>
+          <div style="flex:1">
+            <div style="margin-top:40px"></div>
+            <div class="cert-line">Signature: ${certDots('',30)}</div>
+            <div class="cert-line">Position: ${certDots(d.certPosition,30)}</div>
+            <div class="cert-line">Date: ${certDots(d.certDate,30)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    ${d.photos.length?`<div style="margin-top:16px;border-top:1px solid #ccc;padding-top:12px">
+      <div style="font-size:11px;font-weight:700;margin-bottom:8px">ATTACHED PHOTOGRAPHS (${d.photos.length})</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${d.photos.map(p=>`<div style="width:70px;height:70px;border-radius:4px;overflow:hidden;border:1px solid #ccc"><img src="${p.src}" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}</div>
+    </div>`:''}
+  </div>
+  <div id="shareSheet" class="hidden"></div>
+</div>`;
+}
+
+function showShareSheet(){
+  const el=$('#shareSheet');
+  el.classList.remove('hidden');
+  el.innerHTML=`<div class="overlay" id="overlayBg">
+    <div class="overlay-bg"></div>
+    <div class="sheet" id="sheetInner">
+      <div class="sheet-handle"></div>
+      <div style="font-size:17px;font-weight:700;text-align:center;margin-bottom:4px;color:#1d1d1f">Share Certificate</div>
+      <div style="font-size:13px;color:#86868b;text-align:center;margin-bottom:16px">Certificate with photos will be generated as PDF</div>
+      <div id="sheetStatus"></div>
+      <div class="sheet-actions" id="sheetActions">
+        <button class="sheet-action" data-share="download"><span class="icon">\uD83D\uDCBE</span><div><div class="lbl">Save to Device</div><div class="sub">Download as PDF</div></div></button>
+        <button class="sheet-action" data-share="whatsapp"><span class="icon">\uD83D\uDCAC</span><div><div class="lbl">WhatsApp</div><div class="sub">Send via WhatsApp</div></div></button>
+        <button class="sheet-action" data-share="email"><span class="icon">\uD83D\uDCE7</span><div><div class="lbl">Email</div><div class="sub">Send as email attachment</div></div></button>
+        <button class="sheet-action" data-share="native"><span class="icon">\uD83D\uDCE4</span><div><div class="lbl">More...</div><div class="sub">Other sharing options</div></div></button>
+      </div>
+      <button id="sheetCancel" style="width:100%;padding:14px;margin-top:10px;border-radius:14px;border:none;background:#fff;font-size:17px;font-weight:600;color:#007AFF;cursor:pointer;font-family:inherit">Cancel</button>
+    </div>
+  </div>`;
+}
+
+// ===== APP LOGIC =====
+const app=$('#app');
+
+function render(){
+  if(S.view==='form'){
+    app.innerHTML=renderForm();
+    bindForm();
+  } else {
+    app.innerHTML=renderCert();
+    bindCert();
+  }
+}
+
+function bindForm(){
+  // Input/select/textarea changes
+  app.addEventListener('input',function handler(e){
+    const f=e.target.dataset.f;
+    if(f) S[f]=e.target.value;
+    // Handle insulation test voltage changes
+    if(f==='insulationTestVoltage') handleInsulationChange(e.target.value);
+  });
+  app.addEventListener('change',function(e){
+    const f=e.target.dataset.f;
+    if(f) S[f]=e.target.value;
+    if(f==='insulationTestVoltage') handleInsulationChange(e.target.value);
+  });
+  function handleInsulationChange(val){
+    if(val==='N/A'){
+      S.insulationLL='N/A';S.insulationLE='N/A';
+    } else {
+      if(S.insulationLL==='N/A') S.insulationLL='';
+      if(S.insulationLE==='N/A') S.insulationLE='';
+    }
+    render();
+  }
+
+  // Toggles & chips
+  app.addEventListener('click',function(e){
+    const tw=e.target.closest('[data-t]');
+    if(tw){
+      const f=tw.dataset.t;
+      S[f]=!S[f];
+      // Update toggle visually
+      const tog=tw.querySelector('.toggle');
+      if(tog) tog.classList.toggle('on',S[f]);
+      // Update chip visually
+      if(tw.classList.contains('chip')){
+        tw.classList.toggle('on',S[f]);
+        tw.innerHTML=(S[f]?'\u2713 ':'')+tw.textContent.replace(/^\u2713\s*/,'');
+      }
+      // Conditional visibility
+      if(f==='bondingOther'){
+        const w=$('#bondOtherWrap');
+        if(w) w.classList.toggle('hidden',!S[f]);
+      }
+      return;
+    }
+    // Photo remove
+    const rm=e.target.closest('[data-rmphoto]');
+    if(rm){
+      S.photos=S.photos.filter(p=>p.id!==rm.dataset.rmphoto);
+      render();return;
+    }
+    // Photo add
+    if(e.target.closest('#photoAddTile')||e.target.closest('#photoCamBtn')){
+      $('#photoInput').click();return;
+    }
+    // Generate
+    if(e.target.closest('#generateBtn')){
+      S.view='certificate';render();return;
+    }
+  });
+
+  // Photo input
+  const pi=$('#photoInput');
+  if(pi) pi.addEventListener('change',function(e){
+    Array.from(e.target.files).forEach(f=>{
+      const reader=new FileReader();
+      reader.onload=ev=>{
+        S.photos.push({id:String(Date.now())+Math.random(),src:ev.target.result,name:f.name});
+        render();
+      };
+      reader.readAsDataURL(f);
+    });
+    e.target.value='';
+  });
+
+  // Location button
+  const lb=$('#locBtn');
+  if(lb) lb.addEventListener('click',function(){
+    if(!navigator.geolocation)return alert('Geolocation not supported');
+    lb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" style="animation:spin 1s linear infinite"><circle cx="12" cy="12" r="10" stroke="#007AFF" stroke-width="2.5" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg>';
+    navigator.geolocation.getCurrentPosition(
+      async pos=>{
+        try{
+          const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&addressdetails=1`);
+          const geo=await res.json();const a=geo.address||{};
+          const road=[a.house_number,a.road].filter(Boolean).join(' ');
+          const city=a.city||a.town||a.village||a.suburb||'';
+          const postcode=a.postcode||'';
+          const full=[road,city,a.county,postcode].filter(Boolean).join(', ');
+          S.installationAddress=full;S.certAddress1=road||full;S.certAddress2=city;S.certAddress3=postcode;
+          const inp=app.querySelector('[data-f="installationAddress"]');if(inp)inp.value=full;
+          const a1=app.querySelector('[data-f="certAddress1"]');if(a1)a1.value=road||full;
+          const a2=app.querySelector('[data-f="certAddress2"]');if(a2)a2.value=city;
+          const a3=app.querySelector('[data-f="certAddress3"]');if(a3)a3.value=postcode;
+        }catch(err){alert('Could not fetch address. GPS works offline but address lookup needs internet.');}
+        lb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>';
+      },
+      ()=>{alert('Location access denied');lb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>';},
+      {enableHighAccuracy:true,timeout:10000}
+    );
+  });
+}
+
+function bindCert(){
+  $('#backBtn').addEventListener('click',()=>{S.view='form';render();});
+  $('#printBtn').addEventListener('click',()=>window.print());
+  $('#shareBtn').addEventListener('click',()=>showShareSheet());
+
+  // Delegate share sheet clicks
+  app.addEventListener('click',function(e){
+    if(e.target.closest('#sheetCancel')||e.target.id==='overlayBg'&&e.target===e.currentTarget){
+      const ss=$('#shareSheet');if(ss)ss.classList.add('hidden');return;
+    }
+    // Close on overlay bg click
+    if(e.target.classList.contains('overlay-bg')){
+      const ss=$('#shareSheet');if(ss)ss.classList.add('hidden');return;
+    }
+    const sa=e.target.closest('[data-share]');
+    if(sa) handleShare(sa.dataset.share);
+  });
+}
+
+async function handleShare(action){
+  const status=$('#sheetStatus');
+  const actions=$('#sheetActions');
+  if(status)status.innerHTML='<div style="text-align:center;padding:20px;color:#007AFF;font-size:15px;font-weight:600"><div style="animation:pulse 1.5s infinite">Generating PDF...</div></div>';
+  if(actions)actions.style.display='none';
+
+  try{
+    // Build PDF
+    const pdfBytes=buildPDF(S,S.photos);
+    const blob=new Blob([pdfBytes],{type:'application/pdf'});
+    const fileName=`MEIWC-${S.certNo||'certificate'}.pdf`;
+    const file=new File([blob],fileName,{type:'application/pdf'});
+    const url=URL.createObjectURL(blob);
+    const clientName=S.clientDetails||'Client';
+    const address=S.installationAddress||'';
+
+    if(action==='download'){
+      const a=document.createElement('a');a.href=url;a.download=fileName;a.click();
+      URL.revokeObjectURL(url);
+    } else if(action==='whatsapp'){
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+        try{await navigator.share({files:[file],title:'Minor Works Certificate',text:`MEIWC for ${clientName} at ${address}`});}catch{}
+      } else {
+        const a=document.createElement('a');a.href=url;a.download=fileName;a.click();
+        setTimeout(()=>window.open(`https://wa.me/?text=${encodeURIComponent(`Minor Works Certificate for ${clientName} at ${address}`)}`,'_blank'),500);
+      }
+    } else if(action==='email'){
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+        try{await navigator.share({files:[file],title:'Minor Works Certificate'});}catch{}
+      } else {
+        const a=document.createElement('a');a.href=url;a.download=fileName;a.click();
+        setTimeout(()=>{window.location.href=`mailto:?subject=${encodeURIComponent(`Minor Works Certificate - ${clientName}`)}&body=${encodeURIComponent(`Please find attached the MEIWC for ${clientName} at ${address}.`)}`;},500);
+      }
+    } else if(action==='native'){
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+        try{await navigator.share({files:[file],title:'Minor Works Certificate',text:`MEIWC for ${clientName} at ${address}`});}catch{}
+      } else {
+        const a=document.createElement('a');a.href=url;a.download=fileName;a.click();
+      }
+    }
+  }catch(err){
+    alert('Error generating PDF: '+err.message);
+  }
+
+  const ss=$('#shareSheet');if(ss)ss.classList.add('hidden');
+}
+
+// Initial render
+render();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
